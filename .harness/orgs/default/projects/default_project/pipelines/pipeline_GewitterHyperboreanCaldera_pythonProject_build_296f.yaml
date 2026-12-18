@@ -1,0 +1,25 @@
+pipeline:
+  id: pipeline_GewitterHyperboreanCaldera_pythonProject_build_296f
+  name: pipeline_GewitterHyperboreanCaldera_pythonProject_build_296f
+  stages:
+    - name: Validate Python
+      id: validate_python
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Syntax Check
+          id: syntax_check
+          run:
+            shell: bash
+            script: |-
+              python3 --version
+              python3 -m py_compile main.py
+              python3 -m compileall -q *.py
+  tags:
+    onboarding: "true"
